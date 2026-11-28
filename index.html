@@ -19,7 +19,7 @@
         </span>
         <span class="brand-name">pan<span>speed</span><small>PERSONAL SPEED CAMERA</small></span>
       </div>
-      <span class="header-label">SPEED CAMERA</span>
+      <button id="helpBtn" class="help-link" type="button" aria-haspopup="dialog" aria-controls="helpDialog">How to use</button>
     </header>
 
     <main>
@@ -95,6 +95,29 @@
       </section>
     </main>
   </div>
+
+  <dialog id="helpDialog" aria-labelledby="help-heading">
+    <div class="help-heading">
+      <div>
+        <p class="eyebrow">GETTING STARTED</p>
+        <h2 id="help-heading">How to use PanSpeed</h2>
+      </div>
+      <form method="dialog">
+        <button class="help-close" type="submit" aria-label="Close instructions" autofocus>×</button>
+      </form>
+    </div>
+    <ol class="help-steps">
+      <li>Stand safely beside a straight road. Enter your perpendicular distance to the car's lane in metres.</li>
+      <li>Enable the camera and sensors. Point straight across the road and tap <strong>Set Road Perpendicular</strong>.</li>
+      <li>Stay in the same position and pan to follow the car, keeping it in the crosshair.</li>
+      <li>Take Shot 1 as the car approaches your position, then Shot 2 as it passes or moves away. You can also take the first shot as it passes and the second farther down the road.</li>
+      <li>See the estimated speed, photos and measurements in Capture history. History is cleared when the page is closed or reloaded.</li>
+    </ol>
+    <p class="help-note">Speed is an estimate, not an official measurement. Sensor accuracy, timing and distance measurements affect the result.</p>
+    <form method="dialog">
+      <button class="help-done" type="submit">Got it</button>
+    </form>
+  </dialog>
 
   <template id="capture-template">
     <article class="capture">

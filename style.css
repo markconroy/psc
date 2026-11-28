@@ -86,7 +86,6 @@ a:focus-visible {
   letter-spacing: 0.13em;
 }
 
-.header-label,
 .eyebrow,
 .panel-topline,
 .camera-footer,
@@ -97,8 +96,19 @@ a:focus-visible {
   letter-spacing: 0.12em;
 }
 
-.header-label {
-  color: #a3afa3;
+.help-link {
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: #d3e8b3;
+  white-space: nowrap;
+}
+
+button.help-link:not(:disabled):hover {
+  background: transparent;
+  color: #e4ffa4;
+  text-decoration: underline;
 }
 
 .eyebrow {
@@ -499,6 +509,72 @@ button:disabled,
   font-weight: 650;
 }
 
+#helpDialog {
+  width: min(560px, calc(100% - 32px));
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 26px;
+  border: 1px solid #506052;
+  border-radius: 16px;
+  background: #1a251e;
+  color: #f0f3e9;
+  box-shadow: 0 20px 70px rgb(0 0 0 / 50%);
+}
+
+#helpDialog::backdrop {
+  background: rgb(0 0 0 / 75%);
+}
+
+.help-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.help-heading h2 {
+  margin-bottom: 0;
+  font-size: 24px;
+  letter-spacing: -0.04em;
+}
+
+.help-close {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.help-steps {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0;
+  padding-left: 22px;
+  color: #d3ded0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.help-steps li::marker {
+  color: #c9ee76;
+  font-weight: 750;
+}
+
+.help-note {
+  padding: 14px;
+  border: 1px solid #435346;
+  border-radius: 8px;
+  background: #142019;
+  color: #c5d2c2;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.help-done {
+  width: 100%;
+}
+
 @media (max-width: 760px) {
   .app {
     padding: 0 18px;
@@ -600,7 +676,6 @@ button:disabled,
     padding: 0 12px;
   }
 
-  .header-label,
   .topline-hint,
   .camera-footer > span:last-child {
     display: none;

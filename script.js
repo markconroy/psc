@@ -11,6 +11,16 @@ const resultDiv = document.getElementById("result");
 const headingDisplay = document.getElementById("headingDisplay");
 const historyList = document.getElementById("history-list");
 const captureTemplate = document.getElementById("capture-template");
+const helpBtn = document.getElementById("helpBtn");
+const helpDialog = document.getElementById("helpDialog");
+
+helpBtn.onclick = () => helpDialog.showModal();
+helpDialog.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    event.preventDefault();
+    helpDialog.close();
+  }
+});
 
 function normAngle(a) {
   return ((a + 540) % 360) - 180;
