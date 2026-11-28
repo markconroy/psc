@@ -16,6 +16,17 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="stylesheet" href="style.css" />
   <title>PanSpeed Logger</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PanSpeed",
+    "url": "https://psc.mark.ie/",
+    "description": "Estimate a vehicle's speed using two photos.",
+    "applicationCategory": "UtilitiesApplication",
+    "image": "https://psc.mark.ie/assets/og-image.png"
+  }
+  </script>
 </head>
 <body>
 
@@ -42,12 +53,12 @@
           </div>
           <div id="viewfinder">
             <video id="video" autoplay playsinline></video>
-            <div class="viewfinder-corner corner-tl" aria-hidden="true"></div>
-            <div class="viewfinder-corner corner-tr" aria-hidden="true"></div>
-            <div class="viewfinder-corner corner-bl" aria-hidden="true"></div>
-            <div class="viewfinder-corner corner-br" aria-hidden="true"></div>
-            <div id="crosshair" aria-hidden="true"></div>
-            <div class="viewfinder-caption" aria-hidden="true">KEEP VEHICLE IN CENTRE</div>
+            <div class="viewfinder-corner corner-tl"></div>
+            <div class="viewfinder-corner corner-tr"></div>
+            <div class="viewfinder-corner corner-bl"></div>
+            <div class="viewfinder-corner corner-br"></div>
+            <div id="crosshair"></div>
+            <div class="viewfinder-caption">KEEP VEHICLE IN CENTRE</div>
           </div>
           <div class="camera-footer">
             <span>CAMERA VIEW</span>
@@ -67,7 +78,7 @@
 
             <div class="settings">
               <div class="setting-row">
-                <label for="distInput">Distance to lane <small>Perpendicular distance</small></label>
+                <label for="distInput">Distance to lane <span class="visually-hidden">in metres</span><small>Perpendicular distance</small></label>
                 <div class="distance-input">
                   <input id="distInput" type="number" value="6" step="0.5" min="1" />
                   <span aria-hidden="true">m</span>
