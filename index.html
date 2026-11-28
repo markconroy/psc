@@ -41,7 +41,10 @@
         </span>
         <span class="brand-name">pan<span>speed</span><small>PERSONAL SPEED CAMERA</small></span>
       </div>
-      <button id="helpBtn" class="help-link" type="button" aria-haspopup="dialog" aria-controls="helpDialog">How to use</button>
+      <div class="header-actions">
+        <button id="helpBtn" class="help-link" type="button" aria-haspopup="dialog" aria-controls="helpDialog">How to use</button>
+        <button id="privacyBtn" class="help-link" type="button" aria-haspopup="dialog" aria-controls="privacyDialog">Privacy</button>
+      </div>
     </header>
 
     <main>
@@ -136,6 +139,29 @@
       <li>See the estimated speed, photos and measurements in Capture history. History is cleared when the page is closed or reloaded.</li>
     </ol>
     <p class="help-note">Speed is an estimate, not an official measurement. Sensor accuracy, timing and distance measurements affect the result.</p>
+    <form method="dialog">
+      <button class="help-done" type="submit">Got it</button>
+    </form>
+  </dialog>
+
+  <dialog id="privacyDialog" aria-labelledby="privacy-heading">
+    <div class="help-heading">
+      <div>
+        <p class="eyebrow">YOUR DATA</p>
+        <h2 id="privacy-heading">Privacy</h2>
+      </div>
+      <form method="dialog">
+        <button class="help-close" type="submit" aria-label="Close privacy information" autofocus>×</button>
+      </form>
+    </div>
+    <div class="privacy-content">
+      <h3>Photos and measurements</h3>
+      <p>Photos and measurements stay in the current page. The app does not upload them or save them to your device. Reloading or closing the page clears the capture history.</p>
+      <h3>Camera and sensors</h3>
+      <p>The app requests camera access and, where required, orientation permission to make measurements. You can manage these permissions in your browser or device settings.</p>
+      <h3>Storage and website requests</h3>
+      <p>The app's code does not use analytics, cookies or browser storage. Your browser may cache site files, and the hosting provider may record ordinary requests for those files.</p>
+    </div>
     <form method="dialog">
       <button class="help-done" type="submit">Got it</button>
     </form>

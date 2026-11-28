@@ -63,6 +63,10 @@ captures appear first.
 
 Photos and measurements are kept in the current page only. Reloading or
 closing it clears the history; the app has no save, export or upload feature.
+The app's code does not use analytics, cookies or browser storage. The browser
+may cache site files, and the hosting provider may record requests for them.
+Camera and orientation permissions can be managed in browser or device
+settings. Select **Privacy** in the header to view this information in the app.
 
 ## Troubleshooting
 

@@ -13,13 +13,18 @@ const historyList = document.getElementById("history-list");
 const captureTemplate = document.getElementById("capture-template");
 const helpBtn = document.getElementById("helpBtn");
 const helpDialog = document.getElementById("helpDialog");
+const privacyBtn = document.getElementById("privacyBtn");
+const privacyDialog = document.getElementById("privacyDialog");
 
 helpBtn.onclick = () => helpDialog.showModal();
-helpDialog.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    event.preventDefault();
-    helpDialog.close();
-  }
+privacyBtn.onclick = () => privacyDialog.showModal();
+[helpDialog, privacyDialog].forEach((dialog) => {
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      dialog.close();
+    }
+  });
 });
 
 function normAngle(a) {
