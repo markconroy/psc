@@ -1,7 +1,6 @@
 let currentHeading = null;
 let baselineHeading = null;
 let shot1 = null;
-const photos = [];
 
 const video = document.getElementById("video");
 const canvas = document.getElementById("canvas");
@@ -10,6 +9,8 @@ const baseBtn = document.getElementById("baseBtn");
 const snapBtn = document.getElementById("snapBtn");
 const resultDiv = document.getElementById("result");
 const headingDisplay = document.getElementById("headingDisplay");
+const historyList = document.getElementById("history-list");
+const captureTemplate = document.getElementById("capture-template");
 
 function normAngle(a) {
   return ((a + 540) % 360) - 180;
@@ -123,6 +124,21 @@ snapBtn.onclick = () => {
     const speedKmh = (distanceM / dtSec) * 3.6;
 
     resultDiv.textContent = `${speedKmh.toFixed(1)} km/h (${distanceM.toFixed(1)}m in ${dtSec.toFixed(2)}s)`;
+
+    const capture = captureTemplate.content.cloneNode(true);
+    capture.querySelector("h3").textContent =
+      `Capture ${historyList.children.length + 1} — ${new Date().toLocaleString()}`;
+    capture.querySelector(".capture-speed").textContent = `Speed: ${speedKmh.toFixed(1)} km/h`;
+    capture.querySelector(".capture-details").textContent =
+      `Travelled: ${distanceM.toFixed(1)} m in ${dtSec.toFixed(2)} s · Distance to lane: ${D} m`;
+    const images = capture.querySelectorAll("img");
+    const captions = capture.querySelectorAll("figcaption");
+    images[0].src = shot1.img;
+    images[1].src = img;
+    captions[0].textContent = `Shot 1: ${shot1.relDeg.toFixed(1)}°`;
+    captions[1].textContent = `Shot 2: ${relDeg.toFixed(1)}°`;
+    historyList.prepend(capture);
+
     shot1 = null;
     snapBtn.textContent = "Capture Shot 1";
   }

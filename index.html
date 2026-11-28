@@ -24,6 +24,30 @@
     <div id="result">Ready</div>
   </div>
 
+  <section class="history" aria-labelledby="history-heading">
+    <h2 id="history-heading">Capture history</h2>
+    <p>Photos and measurements are kept on this page until it is closed or reloaded.</p>
+    <div id="history-list"></div>
+  </section>
+
+  <template id="capture-template">
+    <article class="capture">
+      <h3></h3>
+      <p class="capture-speed"></p>
+      <p class="capture-details"></p>
+      <div class="capture-photos">
+        <figure>
+          <img alt="Shot 1" />
+          <figcaption></figcaption>
+        </figure>
+        <figure>
+          <img alt="Shot 2" />
+          <figcaption></figcaption>
+        </figure>
+      </div>
+    </article>
+  </template>
+
   <canvas id="canvas" style="display:none;"></canvas>
 
   <script src="script.js"></script>
